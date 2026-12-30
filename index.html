@@ -696,6 +696,33 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
   .sc-ttl{font-size:1.05rem}
 }
 </style>
+<style id="tbl-css">
+/* ---------- 資料のタブの「環境問題の表」（tbl） ---------- */
+.stbl{display:none;flex:1 1 auto;min-height:0;flex-direction:column;gap:.45rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.55rem .6rem}
+.setwrap[data-set="s"].tbl .stbl{display:flex}
+.setwrap[data-set="s"].tbl .sdocs,.setwrap[data-set="s"].tbl .scmp{display:none}
+.stb-t{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(9.5rem,.72fr) repeat(3,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(min-content,1fr);gap:.4rem .85rem}
+.stb-h{position:relative;color:#fff;border-radius:10px;text-align:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.3rem;line-height:1.7;padding:.25rem .4rem .1rem}
+.stb-w{position:relative;border-radius:12px;overflow:hidden;min-height:5.4rem;background:#14283C center/cover no-repeat;display:flex;align-items:flex-end}
+.stb-w span{width:100%;background:rgba(14,42,66,.82);color:#fff;text-align:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.15rem;line-height:1.75;padding:.2rem .2rem .05rem}
+.stb-a{position:relative;font:inherit;text-align:left;width:100%;min-width:0;border:2px dashed #C9A227;border-radius:12px;background:#FFF8DC;color:var(--ink);cursor:pointer;padding:.15rem .7rem;font-size:1.22rem;line-height:1.85;display:flex;align-items:center}
+.stb-a.open{border-style:solid;border-color:var(--c);background:#fff}
+.stb-a.open > span{animation:in .25s ease both}
+.stb-a .q{margin:auto;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.5rem;color:#A8770A}
+.stb-a:hover{border-color:var(--c)}
+.stb-h.n::before,.stb-a.n::before{content:"";position:absolute;left:-.82rem;top:50%;transform:translateY(-50%);border:.42rem solid transparent;border-left:.62rem solid #8FA3B3;border-right:0}
+.stb-f{flex:0 0 auto;display:flex;gap:.5rem;justify-content:flex-end}
+.stb-f button{font:inherit;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.05rem;cursor:pointer;background:#EAF7F5;border:2px solid #9FD3CC;color:#0D6E64;border-radius:99px;padding:.22rem 1.05rem}
+.stb-t ruby rt,.stb-f ruby rt{font-size:.45em}
+@media (max-width:940px){.stb-a{font-size:1.1rem}.stb-t{grid-template-columns:minmax(7.4rem,.6fr) repeat(3,minmax(0,1fr))}.stb-w span{font-size:1rem}}
+@media (max-width:600px){
+  .stb-t{display:flex;flex-direction:column;gap:.35rem}
+  .stb-h{display:none}
+  .stb-w{flex:0 0 5.4rem;min-height:0;margin-top:.3rem}
+  .stb-a{flex:0 0 auto;min-height:3.4rem;font-size:1.05rem;padding-left:.5rem;gap:.5rem}
+  .stb-a::before,.stb-a.n::before{content:attr(data-n);position:static;transform:none;flex:0 0 5.2em;border:0;background:var(--c);color:#fff;border-radius:8px;text-align:center;font-weight:700;font-size:.85em;line-height:1.9}
+}
+</style>
 <style id="review-css">
 /* ---------- タブが7つ以上になったときだけ、見出しが1行に入るように、上のタブを少しつめる（6つまでは、ひな形8と同じ字の大きさ） ---------- */
 @media (min-width:601px){
@@ -925,6 +952,7 @@ setTimeout(function(){ document.documentElement.classList.remove('fwait'); }, 30
               </div>
             </div>
           </div>
+          <div class="stbl"><div class="stb-t" id="stbT"></div><div class="stb-f" id="stbF"></div></div>
           <div class="scmp">
             <div class="scbar" id="scBar"></div>
             <div class="scols">
@@ -1164,6 +1192,26 @@ const TASKS = [
             hint:[ {words:['食料不足解決']}, {bankOff:['ヨーロッパ','JICA']} ] },
         ],
         bank:['JICA','自衛隊','ヨーロッパ','開発途上国'] },
+      { type:'term', name:'どこの組織かをえらぶ', only:[4,5], shuffle:true,
+        prompt:'どこの組織や事業ですか。えらびましょう。',
+        rev:'▶ 国連・日本・NGOが、それぞれの立場で、平和のために活動しています。',
+        opts:[ ['国連','の機関'], ['日本','の組織・事業'], ['NGO','民間の組織'] ],
+        rows:[
+          { t:'「ユニセフ」は、加盟国などからの協力を受けて、世界の子どもを支援しています。', ans:'国連',
+            hint:{words:['加盟国']} },
+          { t:'「ユネスコ」は、多くの国が加盟し、世界遺産の登録や保護を進めています。', ans:'国連',
+            hint:{words:['多くの国が加盟']} },
+          { t:'「安全保障理事会」は、争いがおこると、加盟国を代表して停戦をはたらきかけます。', ans:'国連',
+            hint:{words:['加盟国を代表して']} },
+          { t:'「自衛隊」は、わたしたちの国の平和を守る組織で、海外の平和を守る活動にも参加しています。', ans:'日本',
+            hint:[ {words:['わたしたちの国の平和を守る']}, {cards:[4]} ] },
+          { t:'「青年海外協力隊」は、JICAの事業の一つで、開発途上国の人々の手助けをしています。', ans:'日本',
+            hint:[ {words:['JICAの事業']}, {cards:[5]} ] },
+          { t:'「JICA（国際協力機構）」は、青年海外協力隊を派遣するなど、国際協力を進めています。', ans:'日本',
+            hint:[ {words:['青年海外協力隊を派遣']}, {cards:[5]} ] },
+          { t:'「国境なき医師団」は、民間の人々が集まり、戦争や災害で苦しむ人々を治療しています。', ans:'NGO',
+            hint:{words:['民間の人々']} },
+        ]},
     ]},
 
   /* ===== 課題3：地球の環境問題（資料5まい） ===== */
@@ -1449,6 +1497,8 @@ const SHIRYO = [
   { tab:'環境問題', sub:'のしくみ', title:'地球の環境問題は、どのようにしておこるのだろう。', img:SHIRYO_IMG.env, wh:[2352,1568],
     intro:'[地球:ちきゅう]の[4:よっ]つの[環境問題:かんきょうもんだい]のしくみです。[番号:ばんごう]のところをおして、[何:なに]が[原因:げんいん]で、[何:なに]がおこるのかを[調:しら]べよう。',
     spots:[
+      {w:'[地球温暖化:ちきゅうおんだんか]のしくみ', box:[48,238,1112,108], view:[48,238,1112,636], m:[110,292], word:4, movie:'ondan',
+       t:'[温室効果:おんしつこうか]ガスがふえると、{[熱:ねつ]がこもって[気温:きおん]が[上:あ]がり、[氷:こおり]がとけて[海面:かいめん]が[上:あ]がります}。「[動画:どうが]」をおすと、しくみを[動:うご]く[絵:え]で[見:み]られます。'},
       {w:'[温室効果:おんしつこうか]ガスがふえる', box:[60,390,330,470], view:[50,240,800,630], m:[62,376], word:15,
        t:'[石油:せきゆ]や[石炭:せきたん]を[燃:も]やすと、[二酸化炭素:にさんかたんそ]などの{[温室効果:おんしつこうか]ガスがふえます}。[工場:こうじょう]や[自動車:じどうしゃ]、[発電所:はつでんしょ]などから[出:で]ています。'},
       {w:'[熱:ねつ]がこもる', box:[395,480,370,195], view:[280,350,660,440], m:[372,588],
@@ -1477,7 +1527,29 @@ const SHIRYO = [
        t:'{[土地:とち]がかわいて[植物:しょくぶつ]が[育:そだ]たなくなり、さばくのようになっていきます}。[作物:さくもつ]がつくれなくなり、[食料:しょくりょう]が[足:た]りなくなります。'},
     ]},
 
-  /* ===== ④ SDGs 17の目標 ===== */
+  /* ===== ④ 4つの環境問題をくらべる表（tbl。答えは「？」をおすと出る） ===== */
+  { tab:'環境問題の表', sub:'', title:'環境問題の原因は何で、何ができるのだろう。',
+    tbl:{ cols:[ {n:'[原因:げんいん]', c:'#C2452F'}, {n:'おこること', c:'#B7791F'}, {n:'できること', c:'#2F7D4F'} ],
+      rows:[
+        {w:'[地球温暖化:ちきゅうおんだんか]', img:IMG.t3c1, a:[
+          '[石油:せきゆ]や[石炭:せきたん]を[燃:も]やして、{[温室効果:おんしつこうか]ガス}がふえる。',
+          '{[氷:こおり]がとけて[海面:かいめん]が[上:あ]がり}、[島国:しまぐに]がしずむおそれがある。',
+          '{[節電:せつでん]}をする。{[太陽光:たいようこう]や[風力:ふうりょく]}の[電気:でんき]をふやす。']},
+        {w:'[酸性雨:さんせいう]', img:IMG.t3c2, a:[
+          '{[工場:こうじょう]や[自動車:じどうしゃ]から[出:で]るガス}が、[雨:あめ]や[霧:きり]にとけこむ。',
+          '{[森林:しんりん]がかれ}、[湖:みずうみ]の[魚:さかな]がいなくなる。',
+          '[工場:こうじょう]のけむりから{[悪:わる]いガスを[取:と]りのぞく}。バスや[電車:でんしゃ]を[使:つか]う。']},
+        {w:'オゾン[層:そう]の[破壊:はかい]', img:IMG.t3c3, a:[
+          '[冷蔵庫:れいぞうこ]などに[使:つか]われていた{フロンガス}が、オゾン[層:そう]をこわす。',
+          '{[有害:ゆうがい]な[紫外線:しがいせん]}が、[地上:ちじょう]にたくさん[届:とど]く。',
+          '[国:くに]どうしの[約束:やくそく]で、{フロンガスをつくることを[禁止:きんし]}する。']},
+        {w:'さばく[化:か]', img:IMG.t3c4, a:[
+          '{[木:き]を[切:き]りすぎたり、[家畜:かちく]を[放:はな]しすぎたり}する。',
+          '{[植物:しょくぶつ]が[育:そだ]たなくなり}、[食:た]べ[物:もの]がつくれなくなる。',
+          '{[木:き]を[植:う]える}。[紙:かみ]などの[資源:しげん]を[大切:たいせつ]に[使:つか]う。']}
+      ]}},
+
+  /* ===== ⑤ SDGs 17の目標 ===== */
   { tab:'SDGs', sub:'17の目標', title:'SDGsの17の目標には、どのようなものがあるのだろう。', img:SHIRYO_IMG.sdgs, wh:[2352,1568],
     intro:'SDGsの17の[目標:もくひょう]です。[気:き]になる[目標:もくひょう]をおして、[自分:じぶん]にできることを[考:かんが]えてみよう。',
     spots:[
@@ -1518,8 +1590,19 @@ const SHIRYO = [
     ]},
 ];
 
-/* ---- 動画（この単元では使わない） ---- */
-const SHIRYO_MOVIE = {};
+/* ---- 動画の場面（s … 秒　n … 場面の名前　cap … 字幕）。絵の動きは window.ShiryoMovie の D.ondan ---- */
+const SHIRYO_MOVIE = {
+  ondan:[
+    {s:9,    n:'[気温:きおん]が[上:あ]がっている', cap:'[地球:ちきゅう]の[気温:きおん]が、[少:すこ]しずつ[上:あ]がっています。これを「[地球温暖化:ちきゅうおんだんか]」といいます。どうしておこるのでしょう。'},
+    {s:9,    n:'[太陽:たいよう]の[光:ひかり]', cap:'[太陽:たいよう]の[光:ひかり]が[地球:ちきゅう]に[届:とど]くと、[地面:じめん]や[海:うみ]があたたまります。'},
+    {s:11.5, n:'[温室効果:おんしつこうか]ガス', cap:'あたたまった[地球:ちきゅう]から[出:で]る[熱:ねつ]の[一部:いちぶ]を、[空気:くうき]の[中:なか]の「[温室効果:おんしつこうか]ガス」が、[宇宙:うちゅう]へにがさないようにしています。'},
+    {s:10.5, n:'ガスがふえる', cap:'[工場:こうじょう]や[自動車:じどうしゃ]などで[石油:せきゆ]や[石炭:せきたん]を[燃:も]やすと、[二酸化炭素:にさんかたんそ]などの[温室効果:おんしつこうか]ガスがふえます。'},
+    {s:10.5, n:'[熱:ねつ]がこもる', cap:'ガスがふえすぎると、[熱:ねつ]が[宇宙:うちゅう]へにげにくくなり、[地球:ちきゅう]の[気温:きおん]が[上:あ]がります。'},
+    {s:11,   n:'[氷:こおり]がとける', cap:'[南極:なんきょく]などの[陸:りく]の[上:うえ]の[氷:こおり]がとけて、[海:うみ]に[流:なが]れこみます。[海:うみ]の[水:みず]も、あたたまるとふくらみます。'},
+    {s:10,   n:'[海面:かいめん]が[上:あ]がる', cap:'[海面:かいめん]が[高:たか]くなると、ツバルのような[土地:とち]の[低:ひく]い[島国:しまぐに]は、[海:うみ]にしずむおそれがあります。'},
+    {s:11,   n:'わたしたちにできること', cap:'[電気:でんき]を[大切:たいせつ]に[使:つか]い、[太陽光:たいようこう]や[風力:ふうりょく]をふやすなど、[国:くに]をこえて[協力:きょうりょく]することが[大切:たいせつ]です。'}
+  ]
+};
 
 /* ====================================================================
    「資料」のタブの「さがしてみよう」。番号は小タブの番号（1〜）
@@ -1541,13 +1624,13 @@ const SHIRYO_FIND = {
     {q:'{ヨーロッパで、1995[年:ねん]まで}[続:つづ]いた[内戦:ないせん]は、どれ？', ans:[6], more:[[314,630,42,42]]},
   ],
   3:[
-    {q:'{[土地:とち]の[低:ひく]い[島国:しまぐに]がしずむ}おそれがあるのは、どうなるから？', ans:[4]},
-    {q:'{[有害:ゆうがい]な[紫外線:しがいせん]を[吸収:きゅうしゅう]}しているのは、どれ？', ans:[8], more:[[668,1165,140,90],[810,1180,345,180],[55,1317,130,85]]},
-    {q:'{オゾン[層:そう]をこわした}ものは、どれ？', ans:[9]},
-    {q:'{[酸性雨:さんせいう]によって}おこるのは、どれ？', ans:[7]},
-    {q:'{[木:き]の[切:き]りすぎや[放牧:ほうぼく]}のせいで、さいごにどうなる？', ans:[13]},
+    {q:'{[土地:とち]の[低:ひく]い[島国:しまぐに]がしずむ}おそれがあるのは、どうなるから？', ans:[5]},
+    {q:'{[有害:ゆうがい]な[紫外線:しがいせん]を[吸収:きゅうしゅう]}しているのは、どれ？', ans:[9], more:[[668,1165,140,90],[810,1180,345,180],[55,1317,130,85]]},
+    {q:'{オゾン[層:そう]をこわした}ものは、どれ？', ans:[10]},
+    {q:'{[酸性雨:さんせいう]によって}おこるのは、どれ？', ans:[8]},
+    {q:'{[木:き]の[切:き]りすぎや[放牧:ほうぼく]}のせいで、さいごにどうなる？', ans:[14]},
   ],
-  4:[
+  5:[
     {q:'{[学校:がっこう]に[通:かよ]えない[子:こ]ども}をなくす[目標:もくひょう]は、どれ？', ans:[4]},
     {q:'{[節電:せつでん]や[太陽光発電:たいようこうはつでん]}と[関係:かんけい]が[深:ふか]い[目標:もくひょう]は、どれ？', ans:[7]},
     {q:'{[争:あらそ]いをなくし、[平和:へいわ]}をめざす[目標:もくひょう]は、どれ？', ans:[16]},
@@ -3148,6 +3231,142 @@ window.ShiryoMovie = (function(){
       if(z > .6){ follow(a, 2, .4, RED, t); follow(b, 2, .46, PUR, t); } tag('[引:ひ]き[上:あ]げる', 420, 330, 40, clamp((t - 4) * 2), '#fff', RED); }
   ];
 
+  /* ================= 地球温暖化のしくみ（場面の数と順番は SHIRYO_MOVIE.ondan と同じにする） ================= */
+  const OD = { cx:640, cy:2290, r:1800, b0:205, b1:292 };           /* 地球の円と、温室効果ガスの層（地面からの高さ） */
+  const odY = (x, h = 0)=>OD.cy - Math.sqrt((OD.r + h) * (OD.r + h) - (x - OD.cx) * (x - OD.cx));
+  const odArc = h=>{ c.beginPath(); for(let x = -20; x <= W + 20; x += 20){ const y = odY(x, h); x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); } };
+  /* 先生のイラストの一部（[左,上,はば]。絵のはばを1000とした数）を、画面いっぱいに出す。a から b へゆっくり動く */
+  function odPic(im, a, b, u, al = 1){
+    if(!im) return; const k = im.naturalWidth / 1000, x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), w = lerp(a[2], b[2], u);
+    c.save(); c.globalAlpha *= al; c.drawImage(im, x * k, y * k, w * k, w * 9 / 16 * k, 0, 0, W, H); c.restore();
+    return (px, py)=>[(px - x) * W / w, (py - y) * W / w];
+  }
+  /* 水面のゆれ：絵の y0 より下だけを、細い帯に分けて左右に少しゆらす */
+  function odWave(im, a, b, u, t, y0, al){
+    if(!im) return; const k = im.naturalWidth / 1000, x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), w = lerp(a[2], b[2], u), z = W / w, h = 4;
+    c.save(); c.globalAlpha *= al;
+    for(let Y = max(0, (y0 - y) * z); Y < H; Y += h){ const q = clamp((Y - (y0 - y) * z) / 60), d = sin(t * 2.2 + Y * .06) * 5 * q; c.drawImage(im, (x + d / z) * k, (y + Y / z) * k, w * k, (h + 1) / z * k, 0, Y, W, h + 1); }
+    c.restore();
+  }
+  function odSun(x, y, r, t){
+    const g = c.createRadialGradient(x, y, r * .6, x, y, r * 3.4); g.addColorStop(0, 'rgba(255,214,102,.75)'); g.addColorStop(1, 'rgba(255,214,102,0)'); c.fillStyle = g; c.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+    for(let i = 0; i < 12; i++) at(x, y, 1, 1, i * TAU / 12 + t * .12, ()=>poly([[r * 1.18, -r * .17], [r * (1.62 + .06 * sin(t * 3 + i)), 0], [r * 1.18, r * .17]], '#F7A928', 2.4));
+    oval(x, y, r, r, '#FFC93C', 3); oval(x - r * .25, y - r * .28, r * .42, r * .32, 'rgba(255,240,180,.6)', 0);
+  }
+  function odHouse(x, s, roof){ at(x, odY(x) + 6, s, s, 0, ()=>{ poly([[-34, 0], [-34, -38], [34, -38], [34, 0]], '#FBF3E0', 2.6); poly([[-44, -36], [0, -70], [44, -36]], roof, 2.6); poly([[-8, 0], [-8, -22], [8, -22], [8, 0]], '#9A6B40', 2); poly([[15, -14], [15, -27], [27, -27], [27, -14]], '#9ED8F2', 2); }); }
+  function odTree(x, s){ at(x, odY(x) + 8, s, s, 0, ()=>{ limb([[0, 0], [0, -26]], 7, '#8A5A33'); oval(-12, -36, 17, 16, '#4F9E52', 2.4); oval(12, -36, 17, 16, '#4F9E52', 2.4); oval(0, -50, 20, 19, '#5FB35F', 2.4); oval(0, -36, 16, 13, '#5FB35F', 0); }); }
+  function odCar(x, s, col, t){ at(x, odY(x) + 12, s, s, (x - OD.cx) / OD.r, ()=>{ shape('M-44 -10 L-42 -24 L-24 -27 L-12 -43 L18 -43 L30 -26 L44 -22 L45 -10 Z', col, 2.8); poly([[-17, -27], [-9, -38], [2, -38], [2, -27]], '#BFE6F7', 2); poly([[7, -27], [7, -38], [16, -38], [23, -27]], '#BFE6F7', 2); [-24, 25].forEach(a=>{ oval(a, -9, 10, 10, '#3A3F47', 2.4); oval(a, -9, 4, 4, '#C9D0D6', 0); }); }); }
+  function odFactory(x, s, t, sm){ const y = odY(x) + 10;
+    at(x, y, s, s, (x - OD.cx) / OD.r, ()=>{
+      [[-52, 128], [-16, 128]].forEach(([a, h])=>{ poly([[a - 10, -50], [a - 7, -h], [a + 7, -h], [a + 10, -50]], '#F4F1EA', 2.6); poly([[a - 7.4, -h + 12], [a + 7.4, -h + 12], [a + 8, -h + 26], [a - 8, -h + 26]], '#D9503F', 1.6); poly([[a - 8.6, -h + 42], [a + 8.6, -h + 42], [a + 9.2, -h + 56], [a - 9.2, -h + 56]], '#D9503F', 1.6); });
+      poly([[-78, 0], [-78, -58], [-38, -80], [-38, -58], [2, -80], [2, -58], [42, -80], [42, -58], [80, -58], [80, 0]], '#8E98A3', 2.8);
+      [-62, -26, 10, 46].forEach(a=>poly([[a, -18], [a, -38], [a + 20, -38], [a + 20, -18]], '#A9DDF3', 2)); });
+    if(sm > 0){ c.save(); c.globalAlpha = sm; smoke(x - 52 * s, y - 130 * s, .62 * s, t); smoke(x - 16 * s, y - 130 * s, .62 * s, t + 3); c.restore(); } }
+  /* 温室効果ガスのつぶ（二酸化炭素） */
+  function odGas(x, y, s, r, al){ if(al <= 0) return; c.save(); c.globalAlpha *= al; at(x, y, s, s, r, ()=>{ oval(-14, 0, 9, 9, '#E8604C', 1.8); oval(14, 0, 9, 9, '#E8604C', 1.8); oval(0, 0, 10.5, 10.5, '#5A6470', 1.8); }); c.restore(); }
+  /* 熱：道 Q にそって進む、なみなみのやじるし。v … 頭の場所（0〜1） */
+  function odHeat(Q, v, col, w = 9){
+    const L = [0]; for(let i = 1; i < Q.length; i++) L.push(L[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1])); const T = L[L.length - 1], len = 120, head = v * (T + len);
+    const pos = d=>{ d = clamp(d, 0, T); let i = 1; while(i < L.length - 1 && L[i] < d) i++; const f = (d - L[i - 1]) / (L[i] - L[i - 1] || 1), a = Q[i - 1], b = Q[i], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { x:lerp(a[0], b[0], f), y:lerp(a[1], b[1], f), ux:(b[0] - a[0]) / n, uy:(b[1] - a[1]) / n }; };
+    const h = min(head, T), t0 = max(0, head - len); if(h - t0 < 6) return;
+    c.save(); c.globalAlpha *= clamp((T + len - head) / len) * clamp(head / 40);
+    const line = (cc, lw)=>{ c.beginPath(); for(let i = 0; i <= 26; i++){ const d = lerp(t0, h - 14, i / 26), p = pos(d), o = sin(d * .13) * 9 * clamp((h - 14 - d) / 26) * clamp((d - t0) / 20 + .2); const X = p.x - p.uy * o, Y = p.y + p.ux * o; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.strokeStyle = cc; c.lineWidth = lw; c.stroke(); };
+    const e = pos(h), hd = cc=>g=>at(e.x, e.y, 1, 1, Math.atan2(e.uy, e.ux), ()=>{ c.beginPath(); c.moveTo(8 + g, 0); c.lineTo(-20 - g, -17 - g); c.lineTo(-20 - g, 17 + g); c.closePath(); c.fillStyle = cc; c.fill(); });
+    line('#fff', w + 6); hd('#fff')(4); line(col, w); hd(col)(0); c.restore();
+  }
+  const OD_H = [90, 235, 372, 515, 655, 790, 930, 1060];             /* 熱が出る場所 */
+  function odHeats(t, trap, col, al, lim = W){   /* trap … もどってくる熱のわりあい（0〜1） */
+    c.save(); c.globalAlpha *= al;
+    OD_H.forEach((x, i)=>{ if(x > lim) return; const T = 3.6, a = t - (i * 5 % 8) * .45; if(a < 0) return; const n = Math.floor(a / T), v = (a % T) / T, dx = i % 2 ? 62 : -46, g = [x, odY(x) - 4], b = [x + dx, odY(x + dx, 236)];
+      const back = ((i * 3 + n) % 8 + .5) / 8 < trap; odHeat(back ? [g, b, [x + dx * 2.1, odY(x + dx * 2.1) - 8]] : [g, b, [x + dx * 1.9, -150]], v, col); });
+    c.restore();
+  }
+  function odTherm(x, y, u, al, t){   /* 温度計。u … 0〜1 */
+    if(al <= 0) return; c.save(); c.globalAlpha *= al;
+    const w = 30, h = 250; c.beginPath(); c.arc(x, y, w / 2 + 8, Math.PI, 0); c.lineTo(x + w / 2 + 8, y + h); c.arc(x, y + h + 22, 38, -.92, Math.PI + .92); c.closePath(); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
+    const top = lerp(y + h - 40, y + 24, u); c.fillStyle = '#E0402F'; c.beginPath(); c.arc(x, y + h + 22, 26, 0, TAU); c.fill(); c.fillRect(x - 9, top, 18, y + h + 10 - top); c.beginPath(); c.arc(x, top, 9, 0, TAU); c.fill();
+    c.strokeStyle = '#7A8794'; c.lineWidth = 3; for(let i = 0; i < 8; i++){ c.beginPath(); c.moveTo(x + 13, y + 20 + i * 27); c.lineTo(x + (i % 2 ? 19 : 23), y + 20 + i * 27); c.stroke(); }
+    c.restore();
+  }
+  /* 地球のけしき。o：gas … ガスの多さ　warm … 赤み　sm … けむり */
+  function odWorld(t, o){
+    const w = o.warm || 0; c.fillStyle = grad(0, 560, '#12244A', '#2B5C9A', '#8CC6EA', '#DDF1F8'); c.fillRect(0, 0, W, H);
+    for(let i = 0; i < 34; i++){ c.globalAlpha = .35 + .4 * Math.abs(sin(t * .8 + i)); oval(rnd(i) * W, rnd(i + 50) * 170, 1.8, 1.8, '#fff', 0); } c.globalAlpha = 1;
+    if(w){ c.fillStyle = grad(180, 620, 'rgba(240,90,50,0)', 'rgba(240,90,50,' + .5 * w + ')'); c.fillRect(0, 0, W, H); }
+    /* 温室効果ガスの層 */
+    const g = o.gas; [96, 72].forEach(lw=>{ odArc((OD.b0 + OD.b1) / 2); c.strokeStyle = 'rgba(' + (w ? '255,176,140,' : '255,232,190,') + (.12 + .24 * g) + ')'; c.lineWidth = lw; c.stroke(); });
+    odSun(150, 96, 50, t);
+    /* 地面と海 */
+    odArc(0); c.lineTo(W + 20, H); c.lineTo(-20, H); c.closePath(); c.save(); c.fillStyle = grad(480, 720, '#8CCB6E', '#5FA552'); c.fill(); c.clip();
+    c.beginPath(); c.moveTo(905, 470); c.bezierCurveTo(860, 540, 950, 600, 880, 730); c.lineTo(W + 20, 730); c.lineTo(W + 20, 440); c.closePath(); c.fillStyle = grad(500, 720, '#4FA9D8', '#2C7DB5'); c.fill(); c.strokeStyle = '#F2E2B0'; c.lineWidth = 12; c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 3; for(let i = 0; i < 9; i++){ const X = 940 + rnd(i) * 320, Y = 560 + i * 17, d = sin(t * 1.5 + i) * 8; c.beginPath(); c.moveTo(X + d, Y); c.quadraticCurveTo(X + 14 + d, Y - 8, X + 28 + d, Y); c.stroke(); }
+    if(o.hot){ c.fillStyle = grad(490, 640, 'rgba(255,120,50,' + .62 * o.hot + ')', 'rgba(255,120,50,0)'); c.fillRect(0, 0, W, H); } c.restore();
+    odArc(0); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
+    odTree(60, .9); odTree(470, .95); odTree(520, .8); odHouse(590, .82, '#D9634C'); odHouse(680, .74, '#4C8AC2'); odTree(745, .85); odTree(815, .7);
+    odFactory(300, .98, t, o.sm || 0);
+    /* ガスのつぶ */
+    const n = Math.round(lerp(9, 44, g)); for(let i = 0; i < n; i++){ const X = ((rnd(i * 3) * 1360 + t * (7 + rnd(i) * 7)) % 1360) - 40; odGas(X, odY(X, lerp(OD.b0 + 4, OD.b1 - 4, rnd(i + 9))) + sin(t + i) * 5, .74, t * .3 + i, min(1, lerp(9, 44, g) - i)); }
+  }
+  function odPenguin(x, y, s, t){ at(x, y, s, s, sin(t * 2.4) * .05, ()=>{ oval(-8, 0, 9, 4, '#F2A33A', 1.6); oval(8, 0, 9, 4, '#F2A33A', 1.6); oval(0, -30, 21, 30, '#33415C', 2.4); oval(0, -26, 14, 23, '#fff', 0); oval(0, -64, 15, 14, '#33415C', 2.4); oval(-5, -62, 6, 7, '#fff', 0); oval(5, -62, 6, 7, '#fff', 0); oval(-5, -63, 2.2, 2.6, INK, 0); oval(5, -63, 2.2, 2.6, INK, 0); poly([[-4, -58], [4, -58], [0, -51]], '#F2A33A', 1.4); at(-20, -40, 1, 1, .3 + sin(t * 5) * .12, ()=>oval(0, 12, 5, 16, '#33415C', 2)); at(20, -40, 1, 1, -.3 - sin(t * 5) * .12, ()=>oval(0, 12, 5, 16, '#33415C', 2)); }); }
+  const odTag = (s, x, y, z, a, bg = 'rgba(20,40,60,.9)', col = '#fff')=>{ if(a > 0) tag(s, x, y, z, clamp(a), col, bg); };
+
+  D.ondan = [
+    /* 1 気温が上がっている（重要語句4番のイラスト） */
+    (t, d)=>{ const im = img('od4', WORD_IMG[4]), S = odPic(im, [10, 205, 980], [120, 262, 780], ease(t / d)); if(!S) return;
+      const e = S(500, 597), z = S(501, 597)[0] - e[0], v = .5 + .5 * sin(t * 2.4); c.strokeStyle = 'rgba(255,90,50,' + (.16 + .22 * v) + ')'; c.lineWidth = 26 * z; c.beginPath(); c.arc(e[0], e[1], (228 + v * 8) * z, 0, TAU); c.stroke();
+      odTag('[地球温暖化:ちきゅうおんだんか]', 640, 612, 54, (t - 1) * 2, '#C8322B'); },
+    /* 2 太陽の光 */
+    (t, d)=>{ odWorld(t, { gas:.12, hot:seg(t, 3, 7) * .8 });
+      [[425, 0], [560, .5], [800, 1], [1050, 1.5]].forEach(([x, k])=>{ const y = odY(x) - 6, a = Math.atan2(y - 96, x - 150), x0 = 150 + cos(a) * 96, y0 = 96 + sin(a) * 96, u = seg(t, .8 + k * .5, 2.6 + k * .5); if(u <= 0) return;
+        const X = lerp(x0, x, u), Y = lerp(y0, y, u), n = Math.hypot(X - x0, Y - y0);
+        at(x0, y0, 1, 1, a, ()=>{ c.fillStyle = 'rgba(255,211,77,.92)'; c.strokeStyle = '#D98B1B'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -9); c.lineTo(max(0, n - 34), -9); c.lineTo(max(0, n - 34), -23); c.lineTo(n, 0); c.lineTo(max(0, n - 34), 23); c.lineTo(max(0, n - 34), 9); c.lineTo(0, 9); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = 'rgba(255,255,255,.75)'; for(let i = 0; i < 8; i++){ const q = (t * .45 + i / 8) % 1 * n; if(q < n - 40) c.fillRect(q, -4, 22, 8); } }); });
+      odTag('[太陽:たいよう]の[光:ひかり]', 450, 110, 40, (t - 1.4) * 2, '#C77A0A'); odTag('あたたまる', 700, 610, 38, (t - 4.6) * 2, '#C8322B'); odTag('[宇宙:うちゅう]', 1160, 70, 32, (t - .6) * 2); },
+    /* 3 温室効果ガス */
+    (t, d)=>{ odWorld(t, { gas:.2, hot:.55 }); odHeats(t, .5, '#EF6A3A', 1);
+      odTag('[温室効果:おんしつこうか]ガス', 640, 238, 38, (t - 1) * 2, '#A4502C'); odTag('[宇宙:うちゅう]へにげる[熱:ねつ]', 860, 74, 32, (t - 3.4) * 2); odTag('もどってくる[熱:ねつ]', 640, 610, 36, (t - 5.4) * 2, '#C8322B'); },
+    /* 4 ガスがふえる */
+    (t, d)=>{ const g = seg(t, 1.6, d - 1.6); odWorld(t, { gas:lerp(.2, 1, g), sm:1, hot:.4 });
+      odCar(lerp(860, 420, t / d), .86, '#E0503F', t); odCar(lerp(560, 120, t / d), .8, '#3E83C4', t);
+      /* 工場と車から、つぶが上へ */
+      for(let i = 0; i < 14; i++){ const u = (t * .24 + i / 14) % 1, f = i % 3, x0 = f === 0 ? 250 : f === 1 ? 286 : lerp(860, 420, t / d) + 44, y0 = f < 2 ? odY(300) - 128 : odY(x0) - 20, x1 = x0 + 60 + rnd(i) * 240, y1 = odY(x1, 236); odGas(lerp(x0, x1, u), lerp(y0, y1, ease(u)), .8, t + i, clamp(t - .6) * clamp(u * 6) * clamp((1 - u) * 5)); }
+      odTag('[二酸化炭素:にさんかたんそ]', 560, 380, 36, (t - 2) * 2, '#4A5560'); odTag('[温室効果:おんしつこうか]ガスがふえる', 720, 160, 40, (t - 5) * 2, '#C8322B'); },
+    /* 5 熱がこもる */
+    (t, d)=>{ const w = seg(t, .6, d - 2); odWorld(t, { gas:1, warm:w, hot:lerp(.5, 1, w), sm:.7 }); odHeats(t + 1.2, .9, '#E0402F', 1, 1000);
+      odTherm(1190, 205, lerp(.18, .92, seg(t, 1, d - 1.6)), 1, t); odTag('[気温:きおん]', 1110, 150, 34, (t - .6) * 2, '#C8322B');
+      odTag('[熱:ねつ]がにげにくい', 640, 150, 42, (t - 2.6) * 2, '#A4502C'); odTag('[熱:ねつ]がこもる', 640, 610, 46, (t - 5) * 2, '#C8322B'); },
+    /* 6 氷がとける。氷は陸の上にあり、とけた水が海へ流れて、海面が上がる */
+    (t, d)=>{ const m = seg(t, 1.2, d - 1.4), sea = lerp(548, 486, m); c.fillStyle = grad(0, 520, '#8FCBEA', '#DDF2FA', '#FFE9CF'); c.fillRect(0, 0, W, H); odSun(1130, 96, 46, t);
+      c.fillStyle = grad(sea, 720, '#3E9BD0', '#1F6BA3'); c.fillRect(0, sea, W, H - sea);
+      /* 陸と、その上の氷 */
+      const I = [[-20, 150], [90, 118], [210, 160], [330, 136], [450, 206], [560, 262], [640, 350]], low = [[-20, 250], [90, 232], [210, 262], [330, 262], [450, 318], [560, 372], [600, 430]];
+      const top = I.map((p, i)=>[lerp(p[0], low[i][0], m), lerp(p[1], low[i][1], m)]), base = [[lerp(668, 616, m), 470], [560, 452], [380, 428], [180, 410], [-20, 402]];
+      poly(top.concat(base), grad(120, 470, '#FFFFFF', '#DDF1FB', '#A9D8F0'), 4);
+      c.save(); c.beginPath(); top.concat(base).forEach((p, i)=>i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.clip(); c.strokeStyle = 'rgba(108,174,212,.6)'; c.lineWidth = 4; [[120, 180, 170, 420], [300, 200, 330, 430], [470, 260, 450, 450], [560, 330, 590, 470]].forEach(q=>{ c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo((q[0] + q[2]) / 2 + 22, (q[1] + q[3]) / 2); c.lineTo(q[2], q[3]); c.stroke(); }); c.restore();
+      poly([[-20, 402], [180, 410], [380, 428], [560, 452], [690, 476], [740, 540], [800, 730], [-20, 730]], grad(400, 720, '#9C7B57', '#6E5238'), 4);
+      /* とけた水のながれ */
+      if(t > 1.4){ const Q = [[430, 432], [560, 452], [690, 474], [738, 536], [760, 600]]; c.save(); c.beginPath(); c.rect(0, 0, W, sea + 6); c.clip(); c.globalAlpha = clamp(t - 1.4); c.beginPath(); Q.forEach((p, i)=>i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.strokeStyle = '#5FB9E6'; c.lineWidth = 20; c.stroke(); c.setLineDash([26, 30]); c.lineDashOffset = -t * 120; c.strokeStyle = '#fff'; c.lineWidth = 6; c.stroke(); c.setLineDash([]); c.restore();
+        for(let i = 0; i < 8; i++){ const v = (t * .28 + i / 8) % 1 * 3, k = min(2, Math.floor(v)), a = [top[4], top[5], top[6], base[0]][k], b = [top[4], top[5], top[6], base[0]][k + 1]; oval(lerp(a[0], b[0], v - k) - 4, lerp(a[1], b[1], v - k) + 8, 6, 8, '#5FB9E6', 1.6); } }
+      /* 海面の波と、もとの海面 */
+      c.strokeStyle = '#EAF7FD'; c.lineWidth = 5; const x0 = sea < 540 ? 690 + (sea - 476) * .78 : 742; c.beginPath(); for(let x = x0; x <= W + 10; x += 10){ const y = sea + sin(x * .03 + t * 2.4) * 4; x === x0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke();
+      [[900, 1.5], [1090, 4.2]].forEach(([x, k], i)=>at(x + t * 7, sea + 6 + sin(t * 1.6 + k) * 5, 1 - m * .35, 1 - m * .35, sin(t + k) * .04, ()=>{ poly([[-62, 0], [-40, -34], [-8, -26], [16, -58], [44, -20], [66, 0], [40, 26], [-34, 24]], '#EAF7FD', 3.4); }));
+      odPenguin(250, 408 - lerp(270, 156, m) + 14, .9, t); odPenguin(330, 428 - lerp(290, 164, m) + 6, .8, t + 1);
+      if(m > .12){ const a = clamp((m - .12) * 5); c.save(); c.globalAlpha = a; c.setLineDash([16, 12]); c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.moveTo(800, 548); c.lineTo(W, 548); c.stroke(); c.setLineDash([]); c.restore();
+        if(548 - sea > 24){ const X = 1228; c.fillStyle = '#C8322B'; c.beginPath(); c.moveTo(X, sea + 2); c.lineTo(X - 20, sea + 26); c.lineTo(X - 8, sea + 26); c.lineTo(X - 8, 548); c.lineTo(X + 8, 548); c.lineTo(X + 8, sea + 26); c.lineTo(X + 20, sea + 26); c.closePath(); c.fill(); } }
+      odTag('もとの[海面:かいめん]', 1060, 590, 28, m * 4 - .8, 'rgba(20,40,60,.8)'); odTag('[陸:りく]の[上:うえ]の[氷:こおり]', 250, 350, 36, (t - .6) * 2, '#2C6E9E'); odTag('とけた[水:みず]', 620, 575, 34, (t - 3) * 2, '#1E6FA8'); odTag('[海面:かいめん]が[上:あ]がる', 1010, 250, 40, (t - 6.4) * 2, '#C8322B'); },
+    /* 7 海面が上がる（重要語句18番 → 課題3の資料1のイラスト） */
+    (t, d)=>{ const k = seg(t, 4.2, 5.4), a = img('od18', WORD_IMG[18]), b = img('odT', IMG.t3c1);
+      if(k < 1) odPic(a, [0, 175, 1000], [90, 240, 800], ease(t / 5.4));
+      if(k > 0){ const u = ease((t - 4.2) / 7), A = [0, 90, 1000], B = [80, 125, 860]; odPic(b, A, B, u, k); odWave(b, A, B, u, t, 575, k); }
+      odTag('[海:うみ]にしずむおそれ', 640, 96, 46, (t - 1) * 2, '#1E6FA8'); odTag('ツバル', 1120, 620, 38, (t - 5.6) * 2); },
+    /* 8 できること（課題4の資料3 → 課題3の資料5のイラスト） */
+    (t, d)=>{ const k = seg(t, 5, 6.2), a = img('odE', IMG.t4c3), b = img('odP', IMG.t3c5);
+      if(k < 1){ odPic(a, [44, 206, 740], [180, 206, 740], ease(t / 6.2)); }
+      if(k > 0) odPic(b, [0, 14, 1000], [14, 40, 972], ease((t - 5) / 6), k);
+      const o = 1 - k; odTag('[節電:せつでん]', 850, 110, 42, min((t - .8) * 2, o * 2 - .6), '#2F7D4F'); odTag('[太陽光:たいようこう]・[風力:ふうりょく]', 430, 110, 42, min((t - 1.8) * 2, o * 2 - .6), '#C77A0A');
+      odTag('[国:くに]をこえた[協力:きょうりょく]', 640, 630, 46, (t - 6.6) * 2, '#C8322B'); }
+  ];
+
   /* ---------- 再生 ---------- */
   let cv = null, key = '', time = 0, playing = false, last = 0, raf = 0, onTick = null;
   const list = ()=>SHIRYO_MOVIE[key] || [], total = ()=>list().reduce((a, s)=>a + s.s, 0);
@@ -3159,10 +3378,11 @@ window.ShiryoMovie = (function(){
     c = cv.getContext('2d'); if(!paper) mkPaper();
     c.setTransform(w / W, 0, 0, w / W, 0, 0); c.globalAlpha = 1; c.lineCap = 'round'; c.lineJoin = 'round';
     const p = where(time); c.save(); D[key][p.i](p.t, p.d); c.restore(); c.globalAlpha = 1;
-    c.fillStyle = c.createPattern(paper, 'repeat'); c.fillRect(0, 0, W, H);
-    if(p.i) frame(time, key === 'ichi' && p.i === 5);
+    const real = key === 'ondan';   /* 地球温暖化の動画は、金の雲と紙の地を出さず、場面のかわりめを暗くする */
+    if(!real){ c.fillStyle = c.createPattern(paper, 'repeat'); c.fillRect(0, 0, W, H); }
+    if(p.i && !real) frame(time, key === 'ichi' && p.i === 5);
     const F = .55, n = list().length; let u = 0; if(p.i > 0 && p.t < F) u = 1 - p.t / F; if(p.i < n - 1 && p.t > p.d - F) u = 1 - (p.d - p.t) / F;
-    curtainCloud(u);
+    if(!real) curtainCloud(u); else if(u > 0){ c.fillStyle = 'rgba(16,30,46,' + ease(u) + ')'; c.fillRect(0, 0, W, H); }
     if(onTick) onTick(time, total(), p.i, playing);
   }
   function loop(now){
@@ -3269,8 +3489,9 @@ window.ShiryoTab = (function(){
 
   /* ---- 画面をかく ---- */
   function draw(){
-    wrap.classList.toggle('cmp', cmpOn);
-    if(curSet !== 's') return;
+    wrap.classList.toggle('cmp', cmpOn); wrap.classList.toggle('tbl', !!S().tbl);
+    if(S().tbl) wrap.classList.remove('mv');
+    if(curSet !== 's' || S().tbl) return;
     if(cmpOn){ drawCmp(); return; }
     const sh = S(), wh = sh.wh || WH, d = open >= 0 ? sh.spots[open] : null;
     setSrc(view, sh.img);
@@ -3338,7 +3559,22 @@ window.ShiryoTab = (function(){
     SET_TITLE.s = sh.title; if(curSet === 's') h1set.textContent = sh.title;
     buildSpots();
     if(sh.cmp) buildCmp();
+    if(sh.tbl) buildTbl();
     draw();
+  }
+
+  /* ---- 表（tbl）。「？」をおすと答えが出て、もう一度おすとかくれる ---- */
+  function buildTbl(){
+    const T = S().tbl, box = $('stbT'), foot = $('stbF'), as = []; box.innerHTML = ''; foot.innerHTML = ''; box.scrollTop = 0;
+    box.appendChild(el('div'));
+    T.cols.forEach((k, i)=>{ const h = el('div', 'stb-h' + (i ? ' n' : ''), rb(k.n)); h.style.background = k.c; box.appendChild(h); });
+    const set = (x, on)=>{ x.b.classList.toggle('open', on); x.b.innerHTML = on ? '<span>' + wordTxtHTML(x.t) + '</span>' : '<span class="q">？</span>'; if(on) x.b.removeAttribute('aria-label'); else x.b.setAttribute('aria-label', x.n + '：答えを見る'); };
+    T.rows.forEach(r=>{
+      const w = el('div', 'stb-w', '<span>' + rb(r.w) + '</span>'); w.style.backgroundImage = 'url("' + r.img + '")'; box.appendChild(w);
+      r.a.forEach((t, i)=>{ const x = { t, n:plain(r.w) + 'の' + plain(T.cols[i].n), b:el('button', 'stb-a' + (i ? ' n' : '')) }; x.b.type = 'button'; x.b.dataset.n = plain(T.cols[i].n); x.b.style.setProperty('--c', T.cols[i].c);
+        x.b.addEventListener('click', ()=>set(x, !x.b.classList.contains('open'))); set(x, false); as.push(x); box.appendChild(x.b); });
+    });
+    [['[全部:ぜんぶ][見:み]る', true], ['[全部:ぜんぶ]かくす', false]].forEach(([n, on])=>{ const b = el('button', '', rb(n)); b.type = 'button'; b.addEventListener('click', ()=>as.forEach(x=>set(x, on))); foot.appendChild(b); });
   }
 
   /* ---- くらべる画面 ---- */
@@ -3634,7 +3870,7 @@ window.FindTab = (function(){
   const now = ()=>[...subs.children].findIndex(b=>b.classList.contains('on'));
   const vis = ()=>{ fb.hidden = !SHIRYO_FIND[now() + 1]; };
   subs.addEventListener('click', ()=>{ stop(); vis(); });
-  function stop(){ clearTimeout(tm); if(!wrap.classList.contains('find')) return; wrap.classList.remove('find'); SET_TITLE.s = SHIRYO[now()].title; if(curSet === 's') h1set.textContent = SET_TITLE.s; }
+  function stop(){ clearTimeout(tm); if(!wrap.classList.contains('find')) return; wrap.classList.remove('find'); ShiryoTab.sub(now()); }   /* かくれていた絵と番号の場所を、はかりなおす */
   function place(){
     if(!S || !V.clientWidth) return;
     s = Math.min(V.clientWidth / wh[0], V.clientHeight / wh[1]);
@@ -3667,7 +3903,7 @@ window.FindTab = (function(){
     if(hi === 2){
       const A = qs[i].ans, ov = (x, y)=>x[0] < y[0] + y[2] && y[0] < x[0] + x[2] && x[1] < y[1] + y[3] && y[1] < x[1] + x[3];
       const out = [S.spots[A[0] - 1].box];
-      shuffle(S.spots.filter((d, k)=>d.box && !A.includes(k + 1)).map(d=>d.box)).forEach(b=>{ if(out.length < 3 && !out.some(o=>ov(o, b))) out.push(b); });
+      shuffle(S.spots.filter((d, k)=>d.box && !d.movie && !A.includes(k + 1)).map(d=>d.box)).forEach(b=>{ if(out.length < 3 && !out.some(o=>ov(o, b))) out.push(b); });
       out.forEach(b=>ring(b, 'h'));
     }
   }
